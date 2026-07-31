@@ -1,0 +1,2 @@
+# redirect-notion-curriculum
+ 
