@@ -15,7 +15,7 @@
   <meta property="og:description"
     content="Organize suas experiências e crie um prompt reutilizável para adaptar seu currículo a cada vaga sem inventar informações.">
   <meta property="og:url" content="https://curriculum.lucasnsnt.ink/">
-  <meta property="og:image" content="https://curriculum.lucasnsnt.ink/share-preview.png?v=20260824">
+  <meta property="og:image" content="https://curriculum.lucasnsnt.ink/curriculum.png?v=20260824">
   <meta property="og:image:alt" content="Guia gratuito para adaptar seu currículo a cada vaga usando IA">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Lucas Santos">
@@ -25,32 +25,194 @@
   <meta name="twitter:title" content="Currículo com IA: prompt e passo a passo">
   <meta name="twitter:description"
     content="Organize suas experiências e adapte seu currículo a cada vaga sem inventar informações.">
-  <meta name="twitter:image" content="https://curriculum.lucasnsnt.ink/share-preview.png?v=20260824">
+  <meta name="twitter:image" content="https://curriculum.lucasnsnt.ink/curriculum.png?v=20260824">
 
   <!-- Página original do material -->
   <link rel="canonical"
     href="https://lucasnsnt.notion.site/Prompt-para-adaptar-seu-curr-culo-a-cada-vaga-usando-IA-3ae726ebdf1a8023b01bc3aebb39a71a">
 
-  <!-- Redirecionamento com atraso curto para não atrapalhar crawlers -->
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&display=swap");
+
+    :root {
+      --ink: #273243;
+      --soft-ink: #5d6a7c;
+      --btn: #ffffff;
+      --btn-hover: #ffffff;
+      --btn-ink: #121212;
+      --btn-accent: #c8102e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Open Sans", Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      background:
+        radial-gradient(900px 340px at 50% -14%, rgba(76, 130, 206, 0.11), rgba(76, 130, 206, 0)),
+        radial-gradient(700px 260px at 50% 114%, rgba(76, 130, 206, 0.09), rgba(76, 130, 206, 0));
+    }
+
+    .overlay {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto auto auto;
+      gap: 0;
+      align-items: center;
+      justify-items: center;
+      align-content: center;
+      z-index: 1;
+    }
+
+    .message {
+      margin: 0 0 24px;
+      font-size: clamp(0.78rem, 1.8vw, 0.9rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--soft-ink);
+    }
+
+    .character {
+      width: min(620px, 66vw);
+      max-height: 62vh;
+      object-fit: contain;
+      object-position: center center;
+      filter: drop-shadow(0 20px 26px rgba(26, 38, 58, 0.2));
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
+    }
+
+    .button-wrap {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .disclaimer {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--soft-ink);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(86vw, 360px);
+      padding: 16px 20px;
+      border-radius: 0;
+      border: 2.5px solid #111111;
+      color: var(--btn-ink);
+      background: var(--btn);
+      text-decoration: none;
+      font-family: "Open Sans", Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      box-shadow: none;
+      transition: box-shadow 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .button:hover {
+      background: var(--btn-hover);
+      border-color: var(--btn-accent);
+      box-shadow: 6px 6px 0px var(--btn-accent);
+      transform: none;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0;
+      }
+
+      .overlay {
+        min-height: 100dvh;
+        gap: 0;
+      }
+
+      .message {
+        max-width: 92vw;
+        margin-bottom: 30px;
+      }
+
+      .character {
+        width: min(86vw, 420px);
+        height: auto;
+        max-width: 86vw;
+        max-height: 62dvh;
+      }
+
+      .button-wrap {
+        margin-top: 34px;
+        gap: 8px;
+      }
+
+      .button {
+        padding: 14px 18px;
+        width: min(90vw, 340px);
+      }
+    }
+  </style>
+
   <script>
+    const targetUrl = "https://lucasnsnt.notion.site/Prompt-para-adaptar-seu-curr-culo-a-cada-vaga-usando-IA-3ae726ebdf1a8023b01bc3aebb39a71a";
     setTimeout(function () {
-      window.location.replace(
-        "https://lucasnsnt.notion.site/Prompt-para-adaptar-seu-curr-culo-a-cada-vaga-usando-IA-3ae726ebdf1a8023b01bc3aebb39a71a"
-      );
-    }, 1200);
+      window.location.replace(targetUrl);
+    }, 1800);
   </script>
 </head>
 
 <body>
-  <main>
-    <p>
-      Redirecionando para o material.
-      <a
+  <main class="overlay" aria-label="Pagina de redirecionamento">
+    <p class="message">Esta e uma pagina de redirecionamento.</p>
+    <img class="character" src="./curriculum-nobg.png?v=20260824b" draggable="false"
+      alt="Personagem segurando curriculo no centro da pagina">
+    <div class="button-wrap">
+      <p class="disclaimer">*caso o redirecionamento falhe</p>
+      <a class="button"
         href="https://lucasnsnt.notion.site/Prompt-para-adaptar-seu-curr-culo-a-cada-vaga-usando-IA-3ae726ebdf1a8023b01bc3aebb39a71a">
-        Clique aqui caso o redirecionamento não aconteça.
+        Ir para o notion
       </a>
-    </p>
+    </div>
   </main>
+
+  <noscript>
+    <meta http-equiv="refresh"
+      content="0; url=https://lucasnsnt.notion.site/Prompt-para-adaptar-seu-curr-culo-a-cada-vaga-usando-IA-3ae726ebdf1a8023b01bc3aebb39a71a">
+  </noscript>
 </body>
 
 </html>
